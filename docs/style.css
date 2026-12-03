@@ -1,0 +1,84 @@
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: #fffdf7;
+  background: #17251e;
+}
+
+.backdrop, .shade { position: fixed; inset: 0; pointer-events: none; }
+.backdrop {
+  z-index: 0;
+  background: #35493d url("./images/landscape.svg") center 48% / cover no-repeat;
+  transform: scale(1.02);
+  transition: background-image 1s ease-in-out;
+}
+.shade {
+  z-index: 1;
+  background: linear-gradient(90deg, rgb(13 23 19 / 73%) 0%, rgb(13 23 19 / 38%) 56%, rgb(13 23 19 / 20%) 100%),
+    linear-gradient(0deg, rgb(13 23 19 / 56%) 0%, transparent 32%, rgb(13 23 19 / 24%) 100%);
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  padding: 100px 12%;
+}
+.countdown { width: min(760px, 100%); }
+.eyebrow {
+  margin: 0 0 20px;
+  color: #d3ddbd;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .24em;
+}
+h1 {
+  max-width: 700px;
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 7vw, 82px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+.intro { margin: 16px 0 0; color: rgb(255 253 247 / 78%); font-size: 15px; }
+.countdown-label { margin: 37px 0 -34px; color: #d3ddbd; font-size: 13px; font-weight: 600; }
+.timer {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(10px, 2.2vw, 28px);
+  margin: 49px 0 0;
+}
+.time-unit { display: flex; min-width: 68px; flex-direction: column; gap: 7px; }
+.number {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 5vw, 58px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.unit { color: rgb(255 253 247 / 72%); font-size: 9px; letter-spacing: .14em; }
+.separator { padding-top: 2px; color: rgb(255 253 247 / 55%); font-size: 28px; }
+
+@media (max-width: 650px) {
+  main { padding: 90px 7% 84px; }
+  .timer { gap: clamp(7px, 3vw, 18px); margin-top: 37px; }
+  .time-unit { min-width: 0; }
+  .unit { font-size: 8px; letter-spacing: .08em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
